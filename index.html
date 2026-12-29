@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bingo - cartelas e sorteio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nao-imprimir">
+    <h1>Bingo</h1>
+    <div class="linha">
+      <select id="evento" aria-label="Bingo atual"></select>
+      <button id="novo-evento">Novo bingo</button>
+      <button id="excluir-evento" class="perigo">Excluir</button>
+      <button id="exportar">Salvar backup</button>
+      <label class="botao">Restaurar backup<input type="file" id="importar" accept=".json" hidden></label>
+    </div>
+    <nav>
+      <button data-aba="cartelas" class="ativa">1. Cartelas</button>
+      <button data-aba="vendas">2. Vendas</button>
+      <button data-aba="sorteio">3. Sorteio</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="aba-cartelas">
+      <div class="painel nao-imprimir">
+        <div class="linha">
+          <label>Nome do bingo <input id="nome-evento"></label>
+          <label>Prêmio <input id="premio" placeholder="Ex.: uma cesta básica"></label>
+          <label>Data <input id="data" type="date"></label>
+        </div>
+        <div class="linha">
+          <label>Quantas gerar <input id="quantidade" type="number" min="1" max="2000" value="100"></label>
+          <label class="marcar"><input id="centro-livre" type="checkbox" checked> Centro livre</label>
+          <button id="gerar" class="principal">Gerar cartelas</button>
+          <label>Por folha A4
+            <select id="por-folha"><option>2</option><option selected>4</option><option>6</option></select>
+          </label>
+          <button id="imprimir">Imprimir / salvar PDF</button>
+          <button id="apagar" class="perigo">Apagar todas</button>
+        </div>
+        <p id="resumo"></p>
+      </div>
+      <div id="folhas"></div>
+    </section>
+
+    <section id="aba-vendas" hidden>
+      <div class="painel">
+        <h2>Registrar comprador</h2>
+        <form id="form-venda" class="linha">
+          <label>Cartelas <input id="v-cartelas" placeholder="Ex.: 5, 8-12 ou bipe o código" required></label>
+          <label>Nome <input id="v-nome" required></label>
+          <label>Telefone <input id="v-telefone" type="tel"></label>
+          <button class="principal">Registrar venda</button>
+        </form>
+        <p id="v-aviso" role="status"></p>
+      </div>
+      <div class="painel">
+        <div class="linha">
+          <input id="busca" placeholder="Buscar por nome, telefone ou código">
+          <select id="filtro">
+            <option value="todas">Todas</option>
+            <option value="vendidas">Vendidas</option>
+            <option value="livres">Não vendidas</option>
+          </select>
+          <button id="csv">Baixar lista (CSV)</button>
+        </div>
+        <div class="rolagem">
+          <table>
+            <thead><tr><th>Código</th><th>Nome</th><th>Telefone</th><th></th></tr></thead>
+            <tbody id="tabela"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="aba-sorteio" hidden>
+      <div id="ganhadores" aria-live="assertive"></div>
+      <div class="painel">
+        <div class="linha">
+          <label>Como se ganha <select id="modo"></select></label>
+          <label class="marcar"><input id="so-vendidas" type="checkbox" checked> Só cartelas vendidas concorrem</label>
+        </div>
+        <form id="form-numero" class="linha">
+          <label>Número sorteado <input id="numero" type="number" min="1" max="75" autocomplete="off"></label>
+          <button class="principal">Marcar</button>
+          <button type="button" id="desfazer">Desfazer último</button>
+          <button type="button" id="zerar" class="perigo">Zerar sorteio</button>
+        </form>
+        <p id="s-aviso" role="status"></p>
+        <div id="ultimo"></div>
+        <div id="painel-numeros"></div>
+      </div>
+      <div class="colunas">
+        <div class="painel">
+          <h2>Quase lá</h2>
+          <ol id="quase"></ol>
+        </div>
+        <div class="painel">
+          <h2>Conferir cartela</h2>
+          <form id="form-conferir" class="linha">
+            <input id="conferir" placeholder="Número ou código de barras">
+            <button>Conferir</button>
+          </form>
+          <div id="conferida"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="aviso-ganhador">
+    <h2>BINGO!</h2>
+    <div id="aviso-nomes"></div>
+    <form method="dialog"><button class="principal">Fechar</button></form>
+  </dialog>
+
+  <script src="js/barcode.js"></script>
+  <script src="js/bingo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
